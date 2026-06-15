@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    
+</head>
+<body>
+    <style>
+
+        .play{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            
+            
+        }
+        .play div{
+          
+            margin: 5px;
+        }
+        .card{
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+            background-color: rgb(244, 26, 193);
+            font-size: 30px;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+        .img-fluid{
+            width:100px;
+            height: auto;
+           margin: 0px;
+            margin-bottom: 10px;
+            position: relative;
+            left: -10px;
+            top: -50px;
+        }
+        .img-fl{
+            width:100px;
+            height: auto;
+           margin: 0px;
+            margin-bottom: 10px;
+            position: relative;
+            left: 1300px;
+            top: -50px;
+        }
+    </style>
+     <h1 style="text-align: center; font-size: 100px; color: rgb(10, 8, 8);"><script src="https://cdn.lordicon.com/lordicon.js"></script>
+<lord-icon
+    src="https://cdn.lordicon.com/wjyqkiew.json"
+    trigger="loop"
+    delay="2000"
+    colors="primary:#fad1e6,secondary:#e8308c"
+    style="width:70px;height:70px">
+</lord-icon>            <u>choose 3 cards </u><script src="https://cdn.lordicon.com/lordicon.js"></script>
+<lord-icon
+    src="https://cdn.lordicon.com/wjyqkiew.json"
+    trigger="loop"
+    delay="2000"
+    colors="primary:#fad1e6,secondary:#e8308c"
+    style="width:70px;height:70px">
+</lord-icon>          </h1>
+
+<img src="protofile/download-removebg-preview.png" alt="play" class="img-fluid" >
+<img src="protofile/download__3_-removebg-preview.png" alt="play" class="img-fl" >
+    <div class="play">
+    <div class="row">
+      <div class="col-lg-4">
+    <div class="card" style="width:400px;height:200px;" ><span id="1">Jana</span></div><br>    
+    <div class="card" style="width:400px;height:200px;"><span id="2">Sidra</span></div><br>
+    <div class="card" style="width:400px;height:200px;"><span id="3">Dalaa</span></div><br>
+     </div>
+     </div>
+
+
+      <div class="row">
+      <div class="col-lg-4">
+    <div class="card" style="width:400px;height:200px;"><span id="4">Dalaa</span></div><br>    
+    <div class="card" style="width:400px;height:200px;" ><span id="5">Jana</span></div><br>
+    <div class="card" style="width:400px;height:200px;" ><span id="6">Sidra</span></div><br>
+     </div>
+     </div>
+
+      <div class="row">
+      <div class="col-lg-4">  
+    <div class="card" style="width:400px;height:200px;" ><span id="7">Sidra</span></div><br>    
+    <div class="card" style="width:400px;height:200px;" ><span id="8">Jana</span></div><br>
+    <div class="card" style="width:400px;height:200px;" ><span id="9">Dalaa</span></div><br>
+     </div>
+     </div>
+
+    </div>
+    <script>
+        $(document).ready(function(){
+            $("span").hide();
+               
+            });
+           
+            let chosencards=[];
+             $(".card").click(function(){
+                
+                $(this). find("span").show();
+                chosencards.push($(this));
+                if(chosencards.length==3){
+                    let span1=chosencards[0].find("span").text();
+                    let span2=chosencards[1].find("span").text();
+                    let span3=chosencards[2].find("span").text();
+                    
+                    if(span1==span2 && span2==span3){
+                        alert("you win");
+                        chosencards[0].find("span").hide();
+                        chosencards[1].find("span").hide();
+                        chosencards[2].find("span").hide();
+                        chosencards=[];
+                    }
+                    else{
+                        alert("you lose");
+                        chosencards[0].find("span").hide();
+                        chosencards[1].find("span").hide();
+                        chosencards[2].find("span").hide();
+                        chosencards=[];
+                    }
+                }
+            });
+
+
+
+
+
+
+
+
+
+
+
+
+
+            if(span==Jana && span==Jana && span==Jana){
+                alert("you win");
+            }
+            else if(span==Sidra && span==Sidra && span==Sidra){
+                alert("you win");
+            }
+            else if(span==Dalaa && span==Dalaa && span==Dalaa){
+                alert("you win");
+            }
+      
+        
+    </script>
+    
+</body>
+</html>

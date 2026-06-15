@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الأدوات والألعاب المصغرة</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.lordicon.com/lordicon.js"></script>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #d255bf;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            font-size: 45px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        p.subtitle {
+            color: #fce4ec;
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+
+        .hub-container {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1000px;
+        }
+
+        .project-card {
+            background-color: #f0f0f0;
+            border: 2px solid black;
+            border-radius: 15px;
+            width: 250px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 6px 10px rgba(0,0,0,0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        /* تأثير حركي بالجافا سكريبت/CSS عند تمرير الماوس */
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.5);
+            background-color: #ffffff;
+        }
+
+        .project-card h3 {
+            margin: 15px 0 10px 0;
+            color: #333;
+            font-size: 22px;
+        }
+
+        .project-card p {
+            color: #666;
+            font-size: 14px;
+            height: 40px;
+            margin-bottom: 20px;
+        }
+
+        .btn-link {
+            display: inline-block;
+            background-color: #ff00b3;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .btn-link:hover {
+            background-color: #ad7ac9;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+
+    <lord-icon
+        src="https://cdn.lordicon.com/wjyqkiew.json"
+        trigger="loop"
+        delay="1000"
+        colors="primary:#fad1e6,secondary:#e8308c"
+        style="width:80px;height:80px">
+    </lord-icon>
+
+    <h1>منصة التطبيقات والألعاب المصغرة</h1>
+    <p class="subtitle">مجموعة أدوات برمجية مبنية باستخدام HTML, CSS, jQuery</p>
+
+    <div class="hub-container">
+
+        <div class="project-card" data-url="calculate.html">
+            <lord-icon src="https://cdn.lordicon.com/vhyuhmbl.json" trigger="hover" style="width:70px;height:70px"></lord-icon>
+            <h3>الآلة الحاسبة</h3>
+            <p>تطبيق ويب لحساب العمليات الرياضية الأساسية مع التحقق من المدخلات.</p>
+            <a href="claculate.html" class="btn-link">افتح التطبيق</a>
+        </div>
+
+        <div class="project-card" data-url="play.html">
+            <lord-icon src="https://cdn.lordicon.com/lupuorrc.json" trigger="hover" style="width:70px;height:70px"></lord-icon>
+            <h3>لعبة تطابق الكروت</h3>
+            <p>لعبة ذكاء ممتعة تعتمد على الذاكرة وتطابق الأسماء خلف الكروت المقلوبة.</p>
+            <a href="play.html" class="btn-link">العب الآن</a>
+        </div>
+
+        <div class="project-card" data-url="password-by-me.html">
+            <lord-icon src="https://cdn.lordicon.com/zdfcfvwu.json" trigger="hover" colors="primary:#8930e8" style="width:70px;height:70px"></lord-icon>
+            <h3>مولد كلمات المرور</h3>
+            <p>أداة لتوليد كلمات مرور قوية وعشوائية مع فحص قوة الكلمة فورياً.</p>
+            <a href="password _by_me.html" class="btn-link">توليد كلمة مرور</a>
+        </div>
+
+    </div>
+
+    <script>
+        // استخدام jQuery لجعل الكرت بالكامل قابلاً للضغط وليس الزر فقط
+        $(document).ready(function() {
+            $(".project-card").click(function() {
+                window.location.href = $(this).attr("data-url");
+            });
+            
+            // منع تضارب الضغط لو ضغط المستخدم على الرابط مباشرة داخل الكرت
+            $(".btn-link").click(function(e) {
+                e.stopPropagation();
+            });
+        });
+    </script>
+</body>
+</html>

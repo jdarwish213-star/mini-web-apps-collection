@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculate</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #d255bf;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            position: relative;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        h1{
+            font-size: clamp(50px,8vw,100px);
+            text-align: left;
+            z-index: 2;
+            text-shadow: 2px 2px 4px rgba(35, 32, 32, 0.9);
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .container{
+            border: 2px solid black;
+            width: 300px;
+            max-width: 90%;
+            padding: 20px;
+            background-color: #f0f0f0;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+            border-radius: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        label{
+            font-weight: bold;
+        }
+
+        input{
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        button{
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        #result{
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* الصورة الكبيرة بجانب الآلة الحاسبة */
+        .img-fl{
+            width: 300px;
+            height: auto;
+            position: absolute;
+            left: calc(50% - 500px);
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+       
+
+        /* توافق الموبايل */
+        @media (max-width:768px){
+
+            h1{
+                text-align: center;
+                margin-top: 50px;
+            }
+
+            .img-fl{
+                display:none;
+            }
+
+          
+
+            .container{
+                width: 85%;
+            }
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <h1>Calculate</h1>
+
+    <img src="protofile/81b4b596d3508485351b018e75382c8f-removebg-preview.png"
+         alt="stitch"
+         class="img-fl">
+
+    
+
+    <div class="container">
+
+        <label for="enter_x">enter x:</label><br>
+        <input type="text" id="enter_x"><br><br>
+
+        <label for="enter_y">enter y:</label><br>
+        <input type="text" id="enter_y"><br><br>
+
+        <label for="symbol">symbol:</label><br>
+        <input type="text" id="symbol"><br><br>
+
+        <button id="check">check</button><br><br>
+
+        <p id="result"><span>Result :</span></p>
+
+    </div>
+
+    <script>
+
+        $(document).ready(function(){
+
+            $("#check").click(function(){
+
+                if($("#enter_x").val()=="" || $("#enter_y").val()=="" || $("#symbol").val()==""){
+                    alert("Please enter values in all input fields.");
+                    $("#enter_x").focus();
+                    return;
+                }
+
+                let x = parseFloat($("#enter_x").val());
+                let y = parseFloat($("#enter_y").val());
+                let symbol = $("#symbol").val();
+
+                $("#enter_x").val("");
+                $("#enter_y").val("");
+                $("#symbol").val("");
+
+                let result;
+
+                if(symbol == "+"){
+                    result = x + y;
+                }
+                else if(symbol == "-"){
+                    result = x - y;
+                }
+                else if(symbol == "*"){
+                    result = x * y;
+                }
+                else if(symbol == "/"){
+
+                    if(y == 0){
+                        alert("Cannot divide by zero.");
+                        return;
+                    }
+
+                    result = x / y;
+                }
+                else{
+                    alert("Invalid symbol. Please enter one of +, -, *, /.");
+                    return;
+                }
+
+                $("#result").text("Result: " + result);
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
